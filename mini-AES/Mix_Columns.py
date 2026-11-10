@@ -165,7 +165,7 @@ def mix_colmns(shifted_binary_plaintext):
 
     # Step 10: Polynomial Reduction
 
-    irreducible_polynomial = sp.Poly(x**4 + x + 1, x, modulus=2)
+    irreducible_polynomial = sp.Poly( x**4 + x + 1, x, modulus=2)
 
     temporary_multiple_polynomial_matrix_3 = []
 
@@ -191,57 +191,131 @@ def mix_colmns(shifted_binary_plaintext):
 
         temporary_multiple_polynomial_matrix_3.append(new_column)
 
+    
+    # Step 11: Binary Conversion
+    temporary_multiple_binary_matrix = []
+
+    for column in temporary_multiple_polynomial_matrix_3:
+
+        new_column = []
+
+        for cell in column:
+
+            binary_results = []
+
+            for result in cell:
+
+                polynomial_string = str(result).replace("**", "^")
+
+                binary_value = polynomials[polynomial_string]
+
+                binary_results.append(binary_value)
+
+            new_column.append(binary_results)
+
+        temporary_multiple_binary_matrix.append(new_column)
+
+
+    # Step 12: XOR Binary Results
+
+    final_binary_matrix = []
+
+    for row in temporary_multiple_binary_matrix:
+
+        new_row = []
+
+        for cell in row:
+
+            xor_result = int(cell[0], 2) ^ int(cell[1], 2)
+
+            binary_result = format(xor_result, '04b')
+
+            new_row.append(binary_result)
+
+        final_binary_matrix.append(new_row)
 
 
 
 
     # Display Results
-    print("========== MIX COLUMNS OUTPUT ==========")
+    # print("========== MIX COLUMNS OUTPUT ==========")
 
-    print("\nOriginal Binary:")
-    print(shifted_binary_plaintext)
+    # print("\nOriginal Binary:")
+    # print(shifted_binary_plaintext)
 
-    print("\nNibbles:")
-    print(nibbles)
+    # print("\nNibbles:")
+    # print(nibbles)
 
-    print("\nNibbles Matrix:")
-    for row in nibbles_matrix:
-        print(row)
+    # print("\nNibbles Matrix:")
+    # for row in nibbles_matrix:
+    #     print(row)
 
-    print("\nConstant Matrix:")
-    for row in constant_matrix:
-        print(row)
+    # print("\nConstant Matrix:")
+    # for row in constant_matrix:
+    #     print(row)
 
-    print("\nNibbles_Polynomial Matrix:")
-    for row in nibbles_polynomial_matrix:
-        print(row)
+    # print("\nNibbles_Polynomial Matrix:")
+    # for row in nibbles_polynomial_matrix:
+    #     print(row)
 
-    print("\nConstant Polynomial Matrix:")
-    for row in constant_polynomial_matrix:
-        print(row)
+    # print("\nConstant Polynomial Matrix:")
+    # for row in constant_polynomial_matrix:
+    #     print(row)
 
-    print("\nTemporary Multiple Polynomial Matrix:")
+    # print("\nTemporary Multiple Polynomial Matrix:")
 
-    for row in temporary_multiple_polynomial_matrix:
-        print(row)
+    # for row in temporary_multiple_polynomial_matrix:
+    #     print(row)
 
 
-    print("\nTemporary Multiple Polynomial Matrix 1:")
+    # print("\nTemporary Multiple Polynomial Matrix 1:")
 
-    for column in temporary_multiple_polynomial_matrix_1:
-        print(column)
+    # for column in temporary_multiple_polynomial_matrix_1:
+    #     print(column)
 
-    print("\nTemporary Multiple Polynomial Matrix 2 (Coefficient Reduction):")
+    # print("\nTemporary Multiple Polynomial Matrix 2 (Coefficient Reduction):")
 
-    for column in temporary_multiple_polynomial_matrix_2:
-        print(column)
+    # for column in temporary_multiple_polynomial_matrix_2:
+    #     print(column)
 
-    print("\nTemporary Multiple Polynomial Matrix 3 (Polynomial Reduction):")
+    # print("\nTemporary Multiple Polynomial Matrix 3 (Polynomial Reduction):")
 
-    for column in temporary_multiple_polynomial_matrix_3:
-        print(column)
+    # for column in temporary_multiple_polynomial_matrix_3:
+    #     print(column)
+
+    # print("\nTemporary Multiple Binary Matrix:")
+
+    # for column in temporary_multiple_binary_matrix:
+    #     print(column)
+
+    # print("\nFinal Binary Matrix (XOR):")
+
+    # for row in final_binary_matrix:
+    #     print(row)
+
+    final_binary_mixcolumn = ''.join(
+        bit
+        for row in final_binary_matrix
+        for bit in row
+    )
+
+    return final_binary_mixcolumn
+
+
 
 # Testing the function separately (without main)
 
-mix_colmns("1111111111111111")
+#result = mix_colmns("1110010011101110")
+#print(result)
+
+#Final Binary Matrix (XOR):
+
+#1001001111101110
+
+#['1001', '0011']
+#['1110', '1110']
+
+
+
+
 

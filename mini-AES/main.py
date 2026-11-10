@@ -1,4 +1,4 @@
-import User_Input,Add_Round_Key,Nibble_Substitution,Shift_Row,Key_Scheduling
+import User_Input,Add_Round_Key,Nibble_Substitution,Shift_Row,Mix_Columns,Key_Scheduling
 
 # Step 1: Get plaintext and key
 binary_plaintext, binary_key = User_Input.user_input()
@@ -37,9 +37,24 @@ print("\n--- Step 4: Shift Rows ---")
 print("Result:", "".join(map(str, binary_plaintext_shift_row_1)))
 
 
-# Step 5: Key Scheduling
+
+# Step 5: Mix Columns
+final_binary_mixcolumns = Mix_Columns.mix_colmns(
+    binary_plaintext_shift_row_1
+)
+
+print("\n--- Step 5: Mix Columns ---")
+print("Result:", final_binary_mixcolumns)
+
+
+
+
+
+# Step 6: Key Scheduling
 K1, K2 = Key_Scheduling.key_scheduling(binary_key)
 
-print("\n--- Step 5: Key Scheduling ---")
+print("\n--- Step 6: Key Scheduling ---")
 print("Key Schedule 1:", K1)
 print("Key Schedule 2:", K2)
+
+
