@@ -40,12 +40,11 @@ print("Result:", "".join(map(str, binary_plaintext_shift_row_1)))
 
 # Step 5: Mix Columns
 final_binary_mixcolumns = Mix_Columns.mix_colmns(
-    binary_plaintext_shift_row_1
+    "".join(map(str, binary_plaintext_shift_row_1))
 )
 
 print("\n--- Step 5: Mix Columns ---")
 print("Result:", final_binary_mixcolumns)
-
 
 
 
@@ -58,3 +57,47 @@ print("Key Schedule 1:", K1)
 print("Key Schedule 2:", K2)
 
 
+
+# Step 7: Add Round Key 1
+binary_plaintext_k1 = Add_Round_Key.add_round_key_1(
+    final_binary_mixcolumns,
+    K1
+)
+
+print("\n--- Step 7: Add Round Key 1 ---")
+print("Result:", "".join(map(str, binary_plaintext_k1)))
+
+
+
+# Step 8: Nibble Substitution (Round 2)
+binary_plaintext_substitution_2 = Nibble_Substitution.nibble_substitution_1(
+    binary_plaintext_k1
+)
+
+print("\n--- Step 8: Nibble Substitution (Round 2) ---")
+print("Result:", "".join(map(str, binary_plaintext_substitution_2)))
+
+
+
+# Step 9: Shift Rows (Round 2)
+binary_plaintext_shift_row_2 = Shift_Row.shift_row_2(
+    binary_plaintext_substitution_2
+)
+
+print("\n--- Step 9: Shift Rows (Round 2) ---")
+print("Result:", "".join(map(str, binary_plaintext_shift_row_2)))
+
+
+
+# Step 10: Add Round Key 2
+binary_plaintext_k2 = Add_Round_Key.add_round_key_2(
+    binary_plaintext_shift_row_2,
+    K2
+)
+
+print("\n--- Step 10: Add Round Key 2 ---")
+print("Final Ciphertext:", "".join(map(str, binary_plaintext_k2)))
+
+## Convert binary ciphertext to hexadecimal 
+Hex_Cipher_text = "0x" + format(int("".join(map(str, binary_plaintext_k2)), 2), '04X')
+print("Hex Cipher text:", Hex_Cipher_text)

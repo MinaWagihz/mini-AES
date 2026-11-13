@@ -39,7 +39,7 @@ def shift_row_1(binary_plaintext_substitution_1):
 # ---------------------------------------------------------------------------------------
 # ---------------------------------------------------------------------------------------
 
-"""
+
 
 def shift_row_2(binary_plaintext_substitution_2):
 
@@ -70,4 +70,3 @@ def shift_row_2(binary_plaintext_substitution_2):
 
     return shifted_binary_plaintext_2
 
-"""

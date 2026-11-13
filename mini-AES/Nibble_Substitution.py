@@ -77,7 +77,7 @@ def single_nibble_substitution(nibble):
 # ---------------------------------------------------------------------------------------
 # ---------------------------------------------------------------------------------------
 
-"""
+
 
 def nibble_substitution_1(binary_plaintext_k1):
 
@@ -107,4 +107,4 @@ def nibble_substitution_1(binary_plaintext_k1):
     ]
 
     return substituted_nibble_2
-"""
+
