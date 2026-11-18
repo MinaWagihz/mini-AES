@@ -47,17 +47,16 @@ The program prints the converted input, the initial Add Round Key result, the ni
 - `Key_Scheduling.py` — generates `K1` and `K2`.
 - `Mix_Columns.py` — contains the column-mixing function scaffold.
 
-## Authors
-Mina Wagih Zakaria
-Department of Artificial Intelligence, Faculty of Computer Science, Egyptian Chinese University (ECU), Egypt.
-Amr Alaa Abbas
-Department of Artificial Intelligence, Faculty of Computer Science, Egyptian Chinese University (ECU), Egypt.
-Laila Osama Mohamed
-Department Artificial Intelligence, Faculty of Computer Science, Egyptian Chinese University (ECU), Egypt.
-Academic Supervisor
-Dr. Sara Abdelghafar Ahmed
-Assistant Professor of Artificial Intelligence
-Egyptian Chinese University (ECU), Egypt.
-Acknowledgements
-The authors would like to express their appreciation to Dr. Sara Abdelghafar Ahmed for her academic guidance,
-continuous follow-up, and constructive feedback throughout the development and documentation of this work
+## Authors & Affiliation
+
+**Mina Wagih Zakaria**, **Amr Alaa Abbas**, **Laila Osama Mohamed**  
+*Department of Artificial Intelligence, Faculty of Computer Science, Egyptian Chinese University (ECU), Egypt*
+
+**Academic Supervisor:**  
+**Dr. Sara Abdelghafar Ahmed**  
+*Assistant Professor of Artificial Intelligence, Egyptian Chinese University (ECU), Egypt*
+
+---
+
+## Acknowledgements
+The authors would like to express their appreciation to **Dr. Sara Abdelghafar Ahmed** for her academic guidance, continuous follow-up, and constructive feedback throughout the development and documentation of this work.
